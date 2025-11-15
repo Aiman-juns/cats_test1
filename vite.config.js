@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import tailwindcss from "@tailwindcss/vite";
+import forms from '@tailwindcss/forms'; // <-- 1. Import the plugin here
 
 export default defineConfig({
     plugins: [
@@ -8,8 +9,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
         }),
-
-        // Pass our entire Tailwind config object here
+        
         tailwindcss({
             config: {
                 content: [
@@ -50,7 +50,7 @@ export default defineConfig({
                     },
                 },
                 plugins: [
-                    require('@tailwindcss/forms') // <-- Add the plugin here
+                    forms // <-- 2. Use the imported variable here
                 ],
             }
         }),
